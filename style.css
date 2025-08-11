@@ -1,0 +1,27 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+  }
+  
+  .progress-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 5px;
+    width: 100%;
+    background-color: #f1f1f1;
+    z-index: 1000;
+  }
+  
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background-color: #4caf50;
+    transition: width 0.25s ease;
+  }
+  
+  .box {
+    padding: 40px;
+    border-bottom: 1px solid #ccc;
+  }
+  

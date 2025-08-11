@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>قائمة الأسماء</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f4f4f4;
+      padding: 20px;
+      color: #333;
+    }
+    h2 {
+      color: #333;
+    }
+    table {
+      margin: 20px auto;
+      border-collapse: collapse;
+      width: 50%;
+      min-width: 300px;
+      box-shadow: 0 2px 3px rgba(0,0,0,0.1);
+      background-color: white;
+    }
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: center;
+    }
+    th {
+      background-color: #007BFF;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      color: #007BFF;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>قائمة الأسماء المخزنة</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>الاسم</th>
+        <th>رقم الهوية</th>
+      </tr>
+    </thead>
+    <tbody id="namesTable">
+    </tbody>
+  </table>
+
+  <p><a href="index.html">العودة لصفحة الإدخال</a></p>
+
+  <script>
+    const entries = JSON.parse(localStorage.getItem('entries')) || [];
+    const table = document.getElementById('namesTable');
+
+    if (entries.length === 0) {
+      const row = table.insertRow();
+      const cell = row.insertCell();
+      cell.colSpan = 3;
+      cell.textContent = 'لا توجد بيانات لعرضها.';
+    } else {
+      entries.forEach((entry, index) => {
+        const row = table.insertRow();
+        row.innerHTML = `<td>${index + 1}</td><td>${entry.name}</td><td>${entry.id}</td>`;
+      });
+    }
+  </script>
+
+</body>
+</html>
